@@ -1,0 +1,100 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Focus Analytics Pro</title>
+
+  <!-- Google Inter Font -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600;700&display=swap" rel="stylesheet">
+
+  <!-- Chart.js -->
+  <script src="https://cdn.jsdelivr.net/npm/chart.js"></script>
+
+  <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<!-- WELCOME -->
+<div id="welcome" class="screen active">
+  <div class="card">
+    <h1>Focus Analytics Pro</h1>
+    <button onclick="showScreen('register')">Create Account</button>
+    <button onclick="showScreen('login')">Login</button>
+  </div>
+</div>
+
+<!-- REGISTER -->
+<div id="register" class="screen">
+  <div class="card">
+    <h2>Create Account</h2>
+    <input id="regUser" placeholder="Username">
+    <input id="regPass" type="password" placeholder="Password">
+    <button onclick="register()">Create</button>
+  </div>
+</div>
+
+<!-- LOGIN -->
+<div id="login" class="screen">
+  <div class="card">
+    <h2>Login</h2>
+    <input id="loginUser" placeholder="Username">
+    <input id="loginPass" type="password" placeholder="Password">
+    <button onclick="login()">Login</button>
+  </div>
+</div>
+
+<!-- TASK SETUP -->
+<div id="taskSetup" class="screen">
+  <div class="card">
+    <h2>Task Setup</h2>
+    <input id="taskName" placeholder="Task Name">
+    <input id="taskDuration" type="number" placeholder="Duration (minutes)">
+    <button onclick="startFocus()">Start Focus</button>
+  </div>
+</div>
+
+<!-- FOCUS MODE -->
+<div id="focusMode" class="screen dark">
+  <h2 id="focusTask"></h2>
+  <div class="timer">
+    <span id="timer">00:00</span>
+  </div>
+  <button onclick="stopSession()">Stop Session</button>
+</div>
+
+<!-- REPORT -->
+<div id="report" class="screen">
+  <div class="card report-card-main">
+
+    <h2>Session Report</h2>
+
+    <!-- Circular Score -->
+    <div class="circle-wrapper">
+      <canvas id="scoreCircle" width="220" height="220"></canvas>
+      <div id="scoreText"></div>
+    </div>
+
+    <!-- Behavioral Insight -->
+    <div id="insightBox" class="report-card"></div>
+
+    <!-- Individual Session Metrics -->
+    <div id="sessionBreakdown" class="report-card"></div>
+
+    <!-- Bar Graph -->
+    <h3>Session Comparison</h3>
+    <canvas id="barChart"></canvas>
+
+    <!-- Progress Line Graph -->
+    <h3>Progress Over Time</h3>
+    <canvas id="lineChart"></canvas>
+
+    <button onclick="exportCSV()">Export CSV</button>
+    <button onclick="showScreen('taskSetup')">Start New Session</button>
+    <button onclick="logout()">Logout</button>
+
+  </div>
+</div>
+
+<script src="app.js"></script>
+</body>
+</html>
